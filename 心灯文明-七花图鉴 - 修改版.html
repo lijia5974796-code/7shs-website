@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心灯长明照寰宇 · 东方哲学突围</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c2 3.5 3 6 3 8.5a3.5 3.5 0 1 1-6 0C13 9 14 6.5 16 3z' fill='%23E4A95B'/%3E%3Cpath d='M8 22h16l-2 6H10z' fill='%23E4A95B' opacity='.85'/%3E%3Cpath d='M11 16h10' stroke='%23CFC6B5' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="preload" href="https://sf3-scmcdn-cn.feishucdn.com/obj/feishu-static/lark-miaoda-fonts/fonts/noto-serif-sc/6b0121a11792.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://sf3-scmcdn-cn.feishucdn.com/obj/feishu-static/lark-miaoda-fonts/fonts/noto-serif-sc/a50043aeca97.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&amp;family=Noto+Sans+SC:wght@300;400&amp;display=swap">
+<style>
+:root{
+  --night:#0A0F2A;      /* 玄夜 */
+  --abyss:#1E2A4A;      /* 渊 */
+  --ink:#161D2C;        /* 深墨蓝 */
+  --flame:#E4A95B;      /* 灯焰金 */
+  --flame-soft:#F2CE9B;
+  --paper:#CFC6B5;      /* 旧绢 */
+  --dim:#7C8292;        /* 暮铅 */
+  --line:rgba(228,169,91,.30);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--night);color:var(--paper);
+  font-family:var(--sans);font-weight:300;line-height:1.9;
+  font-size:15px;overflow-x:hidden;
+}
+body::after{ /* 胶片颗粒 */
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;
+  opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:rgba(228,169,91,.28);color:#fff}
+
+/* ===== 星空 ===== */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ===== 导航 ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;
+  font-family:var(--serif);letter-spacing:.3em;font-size:14px;
+  color:var(--dim);
+  background:linear-gradient(rgba(10,15,42,.9),rgba(10,15,42,0));
+  transition:color .4s;
+}
+.nav .mark{color:var(--flame);font-weight:600}
+.nav .links{display:flex;gap:22px}
+.nav a{padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.nav a:hover,.nav a:focus-visible{color:var(--flame-soft);border-color:var(--line);outline:none}
+@media(max-width:520px){
+  .nav{font-size:12px;padding:14px 16px;letter-spacing:.18em}
+  .nav .links{gap:14px}
+  .nav .mark{display:none}
+}
+
+/* ===== 通用 ===== */
+section{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.sec{
+  padding:110px 0;
+  border-top:1px solid var(--line);
+}
+.sec:first-of-type{border-top:none}
+.chapter{
+  text-align:center;margin-bottom:64px;
+}
+.chapter .word{
+  font-family:var(--serif);font-weight:600;font-size:44px;
+  color:var(--flame);letter-spacing:.5em;text-indent:.5em;
+}
+.chapter .rule{width:56px;height:1px;background:var(--line);margin:22px auto 0}
+.chapter p{color:var(--dim);font-size:14px;letter-spacing:.35em;margin-top:20px}
+.lead{
+  max-width:30em;margin:0 auto;text-align:center;
+  font-size:16px;color:var(--paper);letter-spacing:.1em;
+}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;
+  padding:110px 24px 60px;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:url("assets/hero.jpg") center 38% / cover no-repeat;
+  filter:saturate(.85);
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%,rgba(228,169,91,.10),transparent 65%),
+    linear-gradient(rgba(10,15,42,.55),var(--night) 96%);
+}
+.hero h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(42px,9.5vw,118px);
+  color:var(--flame-soft);letter-spacing:.18em;text-indent:.18em;
+  text-shadow:0 0 46px rgba(228,169,91,.25);
+}
+.hero .sub{
+  margin-top:26px;font-size:15px;letter-spacing:.55em;text-indent:.55em;
+  color:var(--dim);
+}
+.hero .verse{
+  margin-top:64px;
+  font-family:var(--serif);font-weight:500;font-size:17px;
+  line-height:2.6;letter-spacing:.4em;
+  writing-mode:vertical-rl;color:var(--paper);
+  opacity:.92;
+}
+.hero .scroll{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  color:var(--dim);font-size:12px;letter-spacing:.4em;
+  animation:drift 2.6s ease-in-out infinite;
+}
+@keyframes drift{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,10px);opacity:1}}
+@media(max-width:520px){
+  .hero h1{letter-spacing:.05em;text-indent:.05em;font-size:clamp(38px,10.5vw,52px)}
+  .hero .sub{letter-spacing:.3em;text-indent:.3em;font-size:13px}
+  .hero .verse{font-size:14px;letter-spacing:.3em}
+}
+
+/* ===== 缘起 ===== */
+.origin .lead{font-size:16.5px}
+.origin .tale{
+  max-width:31em;margin:56px auto 0;font-size:15.5px;color:var(--paper);
+  letter-spacing:.06em;
+}
+.origin .tale p+p{margin-top:1.6em}
+.origin .axiom{
+  margin:64px auto 0;text-align:center;
+  font-family:var(--serif);font-weight:600;font-size:22px;
+  color:var(--flame);letter-spacing:.3em;text-indent:.3em;
+}
+.origin .axiom::before,.origin .axiom::after{
+  content:"〡";display:block;color:var(--line);font-size:14px;margin:18px 0;
+}
+
+/* ===== 心灯三态 ===== */
+.states{display:grid;grid-template-columns:1fr;gap:20px}
+.state{
+  border:1px solid var(--line);background:var(--abyss);
+  padding:34px 28px;position:relative;
+}
+.state .flame{
+  width:34px;height:44px;margin-bottom:22px;
+}
+.state h3{
+  font-family:var(--serif);font-weight:600;font-size:23px;
+  color:var(--flame-soft);letter-spacing:.22em;
+}
+.state .kana{
+  margin-top:8px;color:var(--dim);font-size:13px;letter-spacing:.3em;
+}
+.state p{margin-top:16px;font-size:14.5px;color:var(--paper);letter-spacing:.05em;line-height:2}
+@media(min-width:760px){
+  .states{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== 七花 ===== */
+.flower-card{
+  display:grid;grid-template-columns:1fr;gap:0;
+  background:var(--abyss);border:1px solid var(--line);
+  margin-bottom:56px;overflow:hidden;
+}
+.flower-card:last-child{margin-bottom:0}
+.flower-card .pic{position:relative;min-height:300px}
+.flower-card .pic img{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+}
+.flower-card .pic::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(10,15,42,.55));
+}
+.flower-card .body{padding:34px 26px 38px;display:flex;flex-direction:column}
+.flower-card .f-name{
+  font-family:var(--serif);font-weight:700;font-size:40px;line-height:1.1;
+}
+.flower-card .f-lamp{
+  margin-top:10px;font-family:var(--serif);font-weight:500;font-size:17px;
+  letter-spacing:.4em;text-indent:.4em;
+}
+.flower-card .f-meta{
+  margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;
+  color:var(--dim);font-size:13px;letter-spacing:.2em;
+}
+.flower-card .f-meta b{color:var(--paper);font-weight:400}
+.flower-card .f-verse{
+  margin-top:26px;padding-left:16px;border-left:2px solid var(--line);
+  font-family:var(--serif);font-weight:500;font-size:16.5px;
+  line-height:2.2;letter-spacing:.18em;color:var(--flame-soft);
+}
+.flower-card .f-note{margin-top:18px;font-size:14px;color:var(--paper);letter-spacing:.06em;opacity:.92}
+@media(min-width:760px){
+  .flower-card{grid-template-columns:5fr 6fr}
+  .flower-card .pic{min-height:520px}
+  .flower-card .body{padding:52px 46px}
+  .flower-card.rev .pic{order:2}
+  .flower-card.rev .body{order:1}
+  .flower-card .f-verse{
+    writing-mode:vertical-rl;margin:0;padding:0 0 0 22px;
+    align-self:flex-start;border-left:none;border-right:2px solid var(--line);
+    letter-spacing:.5em;font-size:17px;min-height:320px;
+  }
+  .flower-card .f-verse-wrap{display:flex;justify-content:space-between;gap:34px;margin-top:30px;flex:1}
+  .flower-card .f-note{align-self:flex-end;max-width:22em;margin-top:0}
+}
+
+/* ===== 灯序 ===== */
+.order-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.order-item{
+  border:1px solid var(--line);background:var(--abyss);
+  padding:36px 30px;
+}
+.order-item .o-char{
+  font-family:var(--serif);font-weight:600;font-size:40px;color:var(--flame);
+}
+.order-item h3{margin-top:18px;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.3em;color:var(--flame-soft)}
+.order-item p{margin-top:14px;font-size:14.5px;color:var(--paper);line-height:2;letter-spacing:.05em}
+@media(min-width:600px){.order-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.order-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== 点灯 ===== */
+.kindle{
+  text-align:center;padding:120px 24px;
+  border-top:1px solid var(--line);
+}
+.kindle .prompt{
+  font-family:var(--serif);font-weight:600;font-size:clamp(26px,5vw,40px);
+  color:var(--flame-soft);letter-spacing:.35em;text-indent:.35em;
+}
+.kindle .hint{margin-top:18px;color:var(--dim);font-size:13px;letter-spacing:.3em}
+.lamp-stage{
+  position:relative;width:200px;height:300px;margin:60px auto 0;cursor:pointer;
+  touch-action:manipulation;
+}
+.lamp-stage:focus-visible{outline:2px solid var(--flame);outline-offset:8px;border-radius:50%}
+.lamp-svg{position:absolute;inset:0;width:100%;height:100%}
+#lamp-flame{opacity:0;transform-origin:50% 100%;transition:opacity 1s ease}
+.lamp-stage.lit #lamp-flame{opacity:1;animation:flicker 2.2s ease-in-out infinite}
+@keyframes flicker{
+  0%,100%{transform:scaleY(1) scaleX(1)}
+  30%{transform:scaleY(1.08) scaleX(.94)}
+  55%{transform:scaleY(.96) scaleX(1.05)}
+  80%{transform:scaleY(1.05) scaleX(.97)}
+}
+.kindle .blessing{
+  max-width:26em;margin:0 auto;opacity:0;transform:translateY(14px);
+  transition:opacity 1.2s ease .4s,transform 1.2s ease .4s;
+}
+.kindle.lit .blessing{opacity:1;transform:none}
+.kindle .blessing p{font-family:var(--serif);font-weight:500;font-size:19px;line-height:2.4;letter-spacing:.25em;color:var(--flame-soft)}
+.kindle .blessing .small{
+  margin-top:26px;color:var(--dim);font-size:13px;letter-spacing:.4em;text-indent:.4em;
+}
+#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ===== footer ===== */
+footer{
+  border-top:1px solid var(--line);text-align:center;
+  padding:64px 24px 90px;color:var(--dim);
+}
+footer .f-word{
+  font-family:var(--serif);font-weight:600;font-size:24px;
+  letter-spacing:.5em;text-indent:.5em;color:var(--paper);
+}
+footer .f-sub{margin-top:18px;font-size:13px;letter-spacing:.3em}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{transition:none;opacity:1;transform:none}
+  #stars,.nav,.hero .scroll,.lamp-stage.lit #lamp-flame{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav class="nav" aria-label="章节导航">
+  <span class="mark">心灯文明</span>
+  <div class="links">
+    <a href="#origin">缘</a>
+    <a href="#lamp">灯</a>
+    <a href="#flowers">花</a>
+    <a href="#order">序</a>
+    <a href="#kindle">点</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== 引：Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" role="img" aria-label="暗夜山水间一盏悬灯，星火微明"></div>
+    <h1>心灯长明照寰宇</h1>
+    <p class="sub">一场关于希望与文明的东方哲学突围<br><span style="display:inline-block;margin-top:12px;font-size:12px;opacity:.8;letter-spacing:.3em;text-indent:.3em">一个以灯火为图腾的文明 · 一部以七花为经脉的图鉴</span></p>
+    <div class="verse">人心有灯<br>灯火相续<br>是为文明</div>
+    <span class="scroll" aria-hidden="true">向下 · 烛照万卷</span>
+  </section>
+
+  <!-- ===== 缘起 ===== -->
+  <section class="sec origin" id="origin">
+    <div class="wrap">
+      <div class="chapter rv">
+        <div class="word">缘起</div>
+        <div class="rule"></div>
+        <p>THE ORIGIN</p>
+      </div>
+      <div class="tale rv">
+        <p>太古之世，天地未凿，长夜漫漫。第一个醒来的先民，于胸中发现一粒微火。他将火引向身旁之人的心头，一点火便成了两盏。如是相引，灯火遍野，遂有心灯文明。</p>
+        <p>自此，灯为器，心为薪。生而点灯，行善则灯明，行恶则灯暗。文明的职分不在积财，而在护持每一盏灯不灭。</p>
+      </div>
+      <div class="axiom rv">一灯之明，虽弱不熄；<br>万家灯火，便是白昼。</div>
+    </div>
+  </section>
+
+  <!-- ===== 心灯 ===== -->
+  <section class="sec" id="lamp">
+    <div class="wrap">
+      <div class="chapter rv">
+        <div class="word">心灯</div>
+        <div class="rule"></div>
+        <p>HEART-LAMP</p>
+      </div>
+      <p class="lead rv">心灯非灯，是心中一点自知之明。</p>
+      <div class="states" style="margin-top:56px">
+        <div class="state rv">
+          <svg class="flame" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 3c4 7 6.5 11.5 6.5 16a6.5 6.5 0 1 1-13 0C10.5 14.5 13 10 17 3z" fill="#E4A95B" opacity=".9"/><path d="M17 10c2 3.5 3.2 5.8 3.2 8a3.2 3.2 0 1 1-6.4 0C13.8 15.8 15 13.5 17 10z" fill="#F2CE9B"/></svg>
+          <h3>初燃</h3>
+          <div class="kana">灯苗如豆 · 照见本心</div>
+          <p>出生之时，灯师为婴孩点第一盏灯。火苗如豆，只照得见眼前一寸——所见不多，皆是真。</p>
+        </div>
+        <div class="state rv">
+          <svg class="flame" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 3c4 7 6.5 11.5 6.5 16a6.5 6.5 0 1 1-13 0C10.5 14.5 13 10 17 3z" fill="#E4A95B" opacity=".9"/><path d="M17 10c2 3.5 3.2 5.8 3.2 8a3.2 3.2 0 1 1-6.4 0C13.8 15.8 15 13.5 17 10z" fill="#F2CE9B"/></svg>
+          <h3>长明</h3>
+          <div class="kana">灯火如炬 · 以身为薪</div>
+          <p>持灯而行，以身为薪，火光渐盛。可照一人，可照一路，亦可照一城。</p>
+        </div>
+        <div class="state rv">
+          <svg class="flame" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 3c4 7 6.5 11.5 6.5 16a6.5 6.5 0 1 1-13 0C10.5 14.5 13 10 17 3z" fill="#E4A95B" opacity=".55"/><path d="M17 10c2 3.5 3.2 5.8 3.2 8a3.2 3.2 0 1 1-6.4 0C13.8 15.8 15 13.5 17 10z" fill="#F2CE9B" opacity=".7"/></svg>
+          <h3>垂烬</h3>
+          <div class="kana">余温返天 · 光归星河</div>
+          <p>灯尽之时，不必挽留。余温归土，光返星河，是为一世的回向。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 七花 ===== -->
+  <section class="sec" id="flowers">
+    <div class="wrap">
+      <div class="chapter rv">
+        <div class="word">七花</div>
+        <div class="rule"></div>
+        <p>SEVEN FLOWERS</p>
+      </div>
+      <p class="lead rv">七花七脉，护持七种灯道。<br>每一朵花，都是心灯在天地间的一种开法。</p>
+      <div style="margin-top:72px">
+
+        <article class="flower-card rv">
+          <div class="pic"><img src="assets/mei.jpg" alt="雪中红梅，寒夜中一枝灯火般微明的梅花" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#B45A52">梅</div>
+            <div class="f-lamp" style="color:#B45A52">孤明灯</div>
+            <div class="f-meta"><span>时令 <b>冬 · 雪野</b></span><span>灯道 <b>立志</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">霜刃割夜，独焰不摧。<br>寒极处，方知心火。</div>
+              <p class="f-note">凌霜而开，不与春争。先天下而明者，谓之孤灯。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flower-card rev rv">
+          <div class="pic"><img src="assets/lan.jpg" alt="幽谷岩石间发着微光的空谷幽兰" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#93A79B">兰</div>
+            <div class="f-lamp" style="color:#93A79B">幽照灯</div>
+            <div class="f-meta"><span>时令 <b>春 · 幽谷</b></span><span>灯道 <b>自省</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">无人亦香，不借日光。<br>幽谷深处，灯照自身。</div>
+              <p class="f-note">君子慎独。灯不照外，先照己心。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flower-card rv">
+          <div class="pic"><img src="assets/he.jpg" alt="夏夜水面上一茎白荷，远处一点灯火" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#D6D3C4">荷</div>
+            <div class="f-lamp" style="color:#D6D3C4">净持灯</div>
+            <div class="f-meta"><span>时令 <b>夏 · 泽畔</b></span><span>灯道 <b>守心</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">根在淤泥，花向青天。<br>浊世三千，不染一尘。</div>
+              <p class="f-note">出淤泥而不染，处浊世而不改其明。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flower-card rev rv">
+          <div class="pic"><img src="assets/ju.jpg" alt="秋霜中淡黄的菊，旁有一支将熄的烛火" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#C7A85B">菊</div>
+            <div class="f-lamp" style="color:#C7A85B">归藏灯</div>
+            <div class="f-meta"><span>时令 <b>秋 · 篱下</b></span><span>灯道 <b>放下</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">霜降而敛，风过而安。<br>灯烬处，有暖余留。</div>
+              <p class="f-note">盛极而敛，安然归土。余温留给后来人。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flower-card rv">
+          <div class="pic"><img src="assets/gui.jpg" alt="月下桂花满枝，一盏暖灯晕开在夜色里" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#D8C27A">桂</div>
+            <div class="f-lamp" style="color:#D8C27A">传续灯</div>
+            <div class="f-meta"><span>时令 <b>秋 · 月庭</b></span><span>灯道 <b>传承</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">一树花开，满城皆香。<br>一灯引万灯，是为文明。</div>
+              <p class="f-note">灯灯相传。文明的本质，是把自己的火种分给另一个人。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flower-card rev rv">
+          <div class="pic"><img src="assets/xuelian.jpg" alt="雪域峭壁间一朵发着微光的雪莲" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#B9C4D2">雪莲</div>
+            <div class="f-lamp" style="color:#B9C4D2">绝境灯</div>
+            <div class="f-meta"><span>时令 <b>雪域 · 峭壁</b></span><span>灯道 <b>持守</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">雪覆千山，独此一瓣。<br>绝境之中，灯最亮。</div>
+              <p class="f-note">众芳摇落处，唯其独醒。最难处，最见心火。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flower-card rv">
+          <div class="pic"><img src="assets/bijiang.jpg" alt="幽冥夜色里一丛彼岸花，远处河灯微明" loading="lazy"></div>
+          <div class="body">
+            <div class="f-name" style="color:#9C3D44">彼岸</div>
+            <div class="f-lamp" style="color:#9C3D44">相望灯</div>
+            <div class="f-meta"><span>时令 <b>幽冥 · 忘川</b></span><span>灯道 <b>相望</b></span></div>
+            <div class="f-verse-wrap">
+              <div class="f-verse">花开不见叶，叶生不见花。<br>灯火相望，便是人间。</div>
+              <p class="f-note">生死相望而不相忘。一盏灯，是生者对逝者最长的回望。</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 灯序 ===== -->
+  <section class="sec" id="order">
+    <div class="wrap">
+      <div class="chapter rv">
+        <div class="word">灯序</div>
+        <div class="rule"></div>
+        <p>THE ORDER</p>
+      </div>
+      <p class="lead rv">心灯文明不分庙堂与田野，只分灯明与灯暗。</p>
+      <div class="order-grid" style="margin-top:56px">
+        <div class="order-item rv">
+          <div class="o-char">民</div>
+          <h3>灯民</h3>
+          <p>凡持灯者，皆灯民。不辨贵贱，不问来处，只问灯明。</p>
+        </div>
+        <div class="order-item rv">
+          <div class="o-char">师</div>
+          <h3>灯师</h3>
+          <p>为新生儿点第一盏灯的人。一生只点一盏，却最郑重。</p>
+        </div>
+        <div class="order-item rv">
+          <div class="o-char">守</div>
+          <h3>灯守</h3>
+          <p>七花七脉的护持者，代代相传。守的不是花，是那道灯道。</p>
+        </div>
+        <div class="order-item rv">
+          <div class="o-char">墟</div>
+          <h3>灯墟</h3>
+          <p>灯尽安息之地。熄灯之人，灯火归于星河，此地名曰：归明。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 点灯 ===== -->
+  <section class="kindle" id="kindle">
+    <p class="prompt rv">愿你，点一盏灯</p>
+    <p class="hint rv">轻触灯芯，为心灯文明的图鉴续上最后一盏</p>
+    <div class="lamp-stage rv" id="lamp-stage" role="button" tabindex="0" aria-label="点亮心灯">
+      <canvas id="sparks" aria-hidden="true"></canvas>
+      <svg class="lamp-svg" viewBox="0 0 200 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#E4A95B" stop-opacity=".34"/>
+            <stop offset="100%" stop-color="#E4A95B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="120" r="105" fill="url(#halo)"/>
+        <path d="M100 96c7 12 12 20 12 28a12 12 0 1 1-24 0c0-8 5-16 12-28z" fill="#E4A95B"/>
+        <path d="M100 108c2.6 4.6 4.2 7.4 4.2 10.4a4.2 4.2 0 1 1-8.4 0c0-3 1.6-5.8 4.2-10.4z" fill="#F2CE9B"/>
+        <g id="lamp-flame">
+          <path d="M100 78c10 17 16 28 16 40a16 16 0 1 1-32 0c0-12 6-23 16-40z" fill="#E4A95B" opacity=".92"/>
+          <path d="M100 92c4.5 7.6 7.2 12.4 7.2 17.8a7.2 7.2 0 1 1-14.4 0C92.8 104.4 95.5 99.6 100 92z" fill="#F2CE9B"/>
+        </g>
+        <g fill="none" stroke="#6E6A5E" stroke-width="2.4" stroke-linecap="round">
+          <path d="M66 142h68"/>
+          <path d="M74 142v-6h52v6"/>
+          <path d="M78 136l-14 44h72l-14-44"/>
+          <path d="M84 180h32l10 22h-52z"/>
+          <path d="M84 180h-6l-6 10h56l-6-10"/>
+        </g>
+        <g stroke="#CFC6B5" stroke-width="1.4" opacity=".55">
+          <path d="M100 202v52"/>
+          <path d="M88 254l-10 14M112 254l10 14"/>
+        </g>
+      </svg>
+    </div>
+    <div class="blessing" id="blessing">
+      <p>心灯既燃，长夜便有了归处。<br>也愿你的光，能照亮另一个人的夜。<br>文明的新纪元，从每一盏灯开始。</p>
+      <p class="small">—— 心灯文明 · 图鉴终卷 ——</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-word">人心有灯，灯火相续</div>
+  <p class="f-sub">心灯文明 · 七花图鉴 · 原创世界观设定</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- 星空粒子 ---- */
+  var stars = document.getElementById("stars");
+  var ctx = stars.getContext("2d");
+  var dots = [];
+  function resizeStars(){
+    stars.width = window.innerWidth;
+    stars.height = window.innerHeight;
+    var n = reduceMotion ? 40 : Math.min(140, Math.floor(window.innerWidth * window.innerHeight / 9000));
+    dots = [];
+    for (var i = 0; i < n; i++){
+      dots.push({
+        x: Math.random() * stars.width,
+        y: Math.random() * stars.height,
+        r: Math.random() * 1.3 + .3,
+        v: reduceMotion ? 0 : Math.random() * .12 + .02,
+        a: Math.random() * .5 + .2
+      });
+    }
+  }
+  function drawStars(){
+    ctx.clearRect(0, 0, stars.width, stars.height);
+    for (var i = 0; i < dots.length; i++){
+      var d = dots[i];
+      d.y -= d.v;
+      if (d.y < -4) d.y = stars.height + 4;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(228,169,91," + d.a + ")";
+      ctx.fill();
+    }
+  }
+  resizeStars();
+  window.addEventListener("resize", resizeStars);
+  if (!reduceMotion) setInterval(drawStars, 80);
+  else drawStars();
+
+  /* ---- 滚动显现 ---- */
+  var rvs = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: .12});
+    rvs.forEach(function(el){ io.observe(el); });
+  } else {
+    rvs.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- 点灯交互 ---- */
+  var stage = document.getElementById("lamp-stage");
+  var blessing = document.getElementById("blessing");
+  var sparks = document.getElementById("sparks");
+  var sctx = sparks.getContext("2d");
+  var particles = [];
+  function sizeSparks(){
+    sparks.width = stage.clientWidth;
+    sparks.height = stage.clientHeight;
+  }
+  sizeSparks();
+  window.addEventListener("resize", sizeSparks);
+
+  function burst(){
+    for (var i = 0; i < 70; i++){
+      var ang = Math.random() * Math.PI * 2;
+      var sp = Math.random() * 3.4 + .6;
+      particles.push({
+        x: sparks.width / 2,
+        y: sparks.height * .33,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 1.2,
+        life: 1,
+        decay: Math.random() * .016 + .008,
+        r: Math.random() * 1.8 + .6
+      });
+    }
+  }
+  function tickSparks(){
+    sctx.clearRect(0, 0, sparks.width, sparks.height);
+    for (var i = particles.length - 1; i >= 0; i--){
+      var p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      p.vy += .04; p.life -= p.decay;
+      if (p.life <= 0){ particles.splice(i, 1); continue; }
+      sctx.beginPath();
+      sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      sctx.fillStyle = "rgba(228,169,91," + (p.life * .9) + ")";
+      sctx.fill();
+    }
+    if (particles.length) requestAnimationFrame(tickSparks);
+  }
+  function light(){
+    if (stage.classList.contains("lit")) return;
+    stage.classList.add("lit");
+    stage.setAttribute("aria-label", "心灯已点亮");
+    burst();
+    requestAnimationFrame(tickSparks);
+  }
+  stage.addEventListener("click", light);
+  stage.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); light(); }
+  });
+})();
+</script>
+</body>
+</html>
